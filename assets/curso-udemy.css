@@ -36,7 +36,13 @@
 .pv-products .course {min-height:initial}
 .pv-products .course-body h3{font-size:1.8rem;margin-top:16px}
 .pv-products .course-body p {min-height:65px}
-.pv-products .course-cover-wrap {max-height:230px}
+/* Capas verticais: manter a arte completa e a proporção original. */
+#cursos .container {max-width:1000px}
+.pv-products .course-cover-wrap {aspect-ratio:4/5;max-height:none;flex:none;overflow:hidden}
+.pv-products .course-cover-wrap img {display:block;width:100%;height:100%;object-fit:contain;object-position:center}
+.pv-products .course.has-cover:hover .course-cover-wrap img {transform:none}
+@media (min-width:641px) and (max-width:920px){.cards.pv-products{grid-template-columns:repeat(2,minmax(0,1fr));max-width:740px;margin-inline:auto}}
+@media (max-width:640px){.cards.pv-products{grid-template-columns:minmax(0,1fr);max-width:420px;margin-inline:auto}}
 .pv-split {display:grid;grid-template-columns:1fr 1fr;gap:45px;align-items:center}
 .pv-grade {display:grid;grid-template-columns:.65fr 1.35fr;gap:45px;align-items:start}
 .pv-modules {display:grid;gap:10px}
